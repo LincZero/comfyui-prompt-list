@@ -140,7 +140,7 @@ Every box defaults to `{{item}}`, which means "leave this item alone". Each box 
 | `prompt_list` | `STRING_PYLIST` | The new or edited list |
 | `joined_text` | `STRING` | That list joined with a fixed `,` (no space), ready for a text encoder |
 
-Both outputs come from the same list, so `joined_text` is exactly `",".join(prompt_list)` — an empty slot therefore shows up as a doubled comma.
+Both outputs come from the same list. `joined_text` joins it with a fixed `,`, dropping empty items and collapsing repeated commas along the way, so an empty slot leaves no doubled comma behind.
 
 ### Create From Strings (Multi) — `PromptList CreateFromStringsMulti`
 
@@ -224,7 +224,9 @@ It is the single-slot tool — "same list, but the camera is different now" — 
 
 ### Join To String — `PromptList JoinToString`
 
-Flattens the list into one string, in list order, with a separator (default `", "`). Items are joined exactly as stored — including empty ones, which leave a doubled separator behind.
+Flattens the list into one string, in list order, with a separator (default `", "`). Empty items are skipped and repeated commas are collapsed — a stray `,,` is an empty tag, which only adds noise and weakens the tags next to it.
+
+Every item is trimmed first and loses commas at its edges, so `"a,"` and `", a"` both behave like `"a"`.
 
 Every create node already returns a `joined_text` output that joins with a fixed `,`, so this node is only needed when you want another separator, or when the list was edited after it was created.
 
@@ -361,10 +363,10 @@ list → ["这是角色的头",
 `Join To String` with the default `", "` separator:
 
 ```text
-这是角色的头, 角色的服装, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的, 把原来的表情删掉更换成表情2, , 再更换为镜头C, 场景
+这是角色的头, 角色的服装, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的, 把原来的表情删掉更换成表情2, 再更换为镜头C, 场景
 ```
 
-Which is ready for a text encoder. Note the `, ,` in the middle: the action slot is empty, and `Join To String` joins items exactly as they are without skipping empties.
+Which is ready for a text encoder. The action slot is empty, and `Join To String` simply leaves it out — an empty tag adds noise and weakens its neighbours, so it is dropped instead of turning into `, ,`.
 
 The join comes last on purpose — `Set Item` outputs a list too, and a create node's own `joined_text` only reflects that node's output, not later edits.
 
@@ -400,7 +402,7 @@ Everything except the last area runs on core ComfyUI plus this pack.
 
 - Up to 100 boxes or inputs per node, and an index up to 9999. Those limits belong to the widgets; `Show`, `Get Item`, `Set Item` and `Join To String` handle lists of any length.
 - Only strings live inside the list.
-- There is no "delete item" node yet — shorten a list by rebuilding it, or empty the slot you no longer need and accept the doubled separator.
-- An empty item joins as an empty slot, so a list like `["a", "", "b"]` becomes `a, , b` from `Join To String`, or `a,,b` from a create node's `joined_text`.
+- There is no "delete item" node yet — shorten a list by rebuilding it, or empty the slot you no longer need (empty items are dropped when joining).
+- Empty items are dropped when joining, so `["a", "", "b"]` becomes `a, b` from `Join To String`, and `a,b` from a create node's `joined_text`.
 - The list is one value, so it does not trigger per-item execution. To run a graph N times, drive an index from a counter or use ComfyUI's own list nodes.
 - Node descriptions and tooltips inside the pack are currently written in Chinese only.

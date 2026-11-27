@@ -11,6 +11,7 @@
 from inspect import cleandoc
 from comfy_api.latest import io
 import json
+import re
 
 
 # 模板占位符：代表该项原来的内容，也是模板的默认值（等于不改）
@@ -19,7 +20,7 @@ ITEM = "{{item}}"
 JOINED_SEPARATOR = ","
 # 创建节点共用的输出说明：V3 的 Output(tooltip=...) 和 legacy 的 OUTPUT_TOOLTIPS 都用这两句
 PROMPT_LIST_TOOLTIP = "整张提示词列表"
-JOINED_TEXT_TOOLTIP = "整张列表用固定的 , 拼成的字符串，可直接接文本编码器"
+JOINED_TEXT_TOOLTIP = "整张列表用固定的 , 拼成的字符串（空项会被跳过），可直接接文本编码器"
 # 五个创建节点共用的模板说明，避免每个节点的描述里重复写一遍
 TEMPLATE_HELP = f"""\
 接了 prompt_list 时，每个输入（文本框 / 每一行 / 连上的端口 / 接进来的项）就是对应项的模板：`{ITEM}` 代表该项原来的内容，也是默认值（等于不改）。
@@ -47,6 +48,20 @@ def merge_templates(templates, prompt_list):
             # 列表更短：多出来的模板作为新项追加（替换后是空的也占一项，保证“第 n 个输入 = 第 n 项”）
             result.append(text.replace(ITEM, ""))
     return result
+
+
+# 连续逗号在提示词里等于“空标签”，既增加噪声又会削弱邻近标签的关联，所以拼字符串时统一清掉
+REPEATED_COMMA = re.compile(r",(\s*,)+")
+
+
+def join_items(items, separator):
+    """把列表拼成一条字符串：清掉各项内的连续逗号和两端的逗号，空项不参与拼接。"""
+    parts = []
+    for item in items:
+        text = REPEATED_COMMA.sub(",", item.strip()).strip(", ")
+        if text:
+            parts.append(text)
+    return separator.join(parts)
 
 
 class PromptList_CreateFromUpstream(io.ComfyNode):
@@ -94,7 +109,7 @@ class PromptList_CreateFromUpstream(io.ComfyNode):
         # 空字符串也保留为空项
         templates = [(value or "").strip() for value in texts.values()]
         result = merge_templates(templates, prompt_list)
-        return io.NodeOutput(result, JOINED_SEPARATOR.join(result))
+        return io.NodeOutput(result, join_items(result, JOINED_SEPARATOR))
 
 
 class PromptList_CreateFromLists(io.ComfyNode):
@@ -142,7 +157,7 @@ class PromptList_CreateFromLists(io.ComfyNode):
         result = prompt_list if prompt_list else []
         for value in lists.values():
             result = merge_templates(value or [], result)
-        return io.NodeOutput(result, JOINED_SEPARATOR.join(result))
+        return io.NodeOutput(result, join_items(result, JOINED_SEPARATOR))
 
 
 # [warning] PromptList_CreateFromStrings 节点的动态输入比较复杂，部分 vibe coding 的代码我也没弄懂
@@ -209,7 +224,7 @@ class PromptList_CreateFromStrings:
         # 每个输入框对应一项（下标从 0 开始）
         templates = [(kwargs.get(f"text_{index}") or "").strip() for index in range(inputcount)]
         result = merge_templates(templates, prompt_list)
-        return (result, JOINED_SEPARATOR.join(result))
+        return (result, join_items(result, JOINED_SEPARATOR))
 
 
 class PromptList_CreateFromStringsMulti(PromptList_CreateFromStrings):
@@ -247,7 +262,7 @@ class PromptList_CreateFromString(PromptList_CreateFromStrings):
 
         # 空行也保留为空字符串，保证行号和列表下标一一对应
         result = merge_templates([line.strip() for line in text.splitlines()], prompt_list)
-        return (result, JOINED_SEPARATOR.join(result))
+        return (result, join_items(result, JOINED_SEPARATOR))
 
 
 class PromptList_Show:
@@ -368,7 +383,7 @@ class PromptList_SetItem:
 
 
 class PromptList_JoinToString:
-    """将列表遍历并拼接为一个字符串，可用分隔符控制格式。"""
+    """将列表拼接为一个字符串，可用分隔符控制格式；空项会自动跳过，连续逗号也会被清掉。"""
 
     CATEGORY = "Prompt List"
     RETURN_TYPES = ("STRING",)
@@ -394,5 +409,4 @@ class PromptList_JoinToString:
             raise TypeError(f"separator 必须为字符串，收到: {type(separator).__name__}")
         if not isinstance(prompt_list, (list, tuple)):
             raise TypeError(f"prompt_list 必须为列表，收到: {type(prompt_list).__name__}")
-        # 若元素含非 str，join 会自然抛 TypeError，语义清晰。
-        return (separator.join(prompt_list),)
+        return (join_items(prompt_list, separator),)
