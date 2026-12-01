@@ -1,1 +1,1394 @@
-{"id":"02816e3e-f66f-4fe0-8918-ab040d4de0f8","revision":0,"last_node_id":70,"last_link_id":71,"nodes":[{"id":5,"type":"PromptList Show","pos":[1346.3417690547003,1043.5613793018417],"size":[229.78787522749462,142.69999999999982],"flags":{},"order":12,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","link":22}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":[]}],"properties":{"Node name for S&R":"PromptList Show"},"widgets_values":["[\n  \"1\",\n  \"2\",\n  \"3\",\n  \"4\",\n  \"5\"\n]"],"widgets_values_named":{"display_text":"[\n  \"1\",\n  \"2\",\n  \"3\",\n  \"4\",\n  \"5\"\n]"}},{"id":10,"type":"PreviewAny","pos":[1351.5443430320822,1299.2854702109328],"size":[228.9000000000001,145.91818181818212],"flags":{},"order":13,"mode":0,"inputs":[{"localized_name":"源","name":"source","type":"*","link":23}],"outputs":[{"localized_name":"字符串","name":"STRING","type":"STRING","links":null}],"properties":{"Node name for S&R":"PreviewAny"},"widgets_values":[],"widgets_values_named":{}},{"id":11,"type":"PromptList GetItem","pos":[781.2895248502651,990.4829247563857],"size":[270,58],"flags":{},"order":14,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","link":24},{"localized_name":"index","name":"index","type":"INT","widget":{"name":"index"},"link":null}],"outputs":[{"localized_name":"string","name":"string","type":"STRING","links":[9]}],"properties":{"Node name for S&R":"PromptList GetItem"},"widgets_values":[1],"widgets_values_named":{"index":1}},{"id":12,"type":"PromptList SetItem","pos":[762.5531612139016,1189.3738338472967],"size":[288,177],"flags":{},"order":15,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","link":25},{"localized_name":"index","name":"index","type":"INT","widget":{"name":"index"},"link":null},{"localized_name":"new_value","name":"new_value","type":"STRING","widget":{"name":"new_value"},"link":null}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":[10]}],"properties":{"Node name for S&R":"PromptList SetItem"},"widgets_values":[1,"22222"],"widgets_values_named":{"index":1,"new_value":"22222"}},{"id":19,"type":"PreviewAny","pos":[1054.0713430320877,955.4374702109321],"size":[226.70000000000005,154.71818181818207],"flags":{},"order":21,"mode":0,"inputs":[{"localized_name":"源","name":"source","type":"*","link":9}],"outputs":[{"localized_name":"字符串","name":"STRING","type":"STRING","links":[]}],"properties":{"Node name for S&R":"PreviewAny"},"widgets_values":[],"widgets_values_named":{}},{"id":20,"type":"PreviewAny","pos":[1056.7713430320887,1181.2374702109337],"size":[227.60000000000014,193.5181818181818],"flags":{},"order":22,"mode":0,"inputs":[{"localized_name":"源","name":"source","type":"*","link":10}],"outputs":[{"localized_name":"字符串","name":"STRING","type":"STRING","links":[]}],"properties":{"Node name for S&R":"PreviewAny"},"widgets_values":[],"widgets_values_named":{}},{"id":22,"type":"PromptList JoinToString","pos":[773.953161213902,1451.0283793018411],"size":[270,58],"flags":{},"order":16,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","link":26},{"localized_name":"separator","name":"separator","type":"STRING","widget":{"name":"separator"},"link":null}],"outputs":[{"localized_name":"joined_text","name":"joined_text","type":"STRING","links":[14]}],"properties":{"Node name for S&R":"PromptList JoinToString"},"widgets_values":[", "],"widgets_values_named":{"separator":", "}},{"id":23,"type":"PreviewAny","pos":[1054.1713430320867,1435.0374702109307],"size":[225.5999999999999,122],"flags":{},"order":23,"mode":0,"inputs":[{"localized_name":"源","name":"source","type":"*","link":14}],"outputs":[{"localized_name":"字符串","name":"STRING","type":"STRING","links":[]}],"properties":{"Node name for S&R":"PreviewAny"},"widgets_values":[],"widgets_values_named":{}},{"id":25,"type":"PromptList Show","pos":[723.8101690547035,1659.346579301841],"size":[227.36787522749455,108.81999999999994],"flags":{},"order":18,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","link":48}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":[]}],"properties":{"Node name for S&R":"PromptList Show"},"widgets_values":["[\n  \"666\",\n  \"555\",\n  \"666\"\n]"],"widgets_values_named":{"display_text":"[\n  \"666\",\n  \"555\",\n  \"666\"\n]"}},{"id":33,"type":"PromptList CreateFromString","pos":[289.5832422463858,1163.106101935475],"size":[400,200],"flags":{},"order":0,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","shape":7,"type":"STRING_PYLIST","link":null},{"localized_name":"text","name":"text","type":"STRING","widget":{"name":"text"},"link":null}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":[22,23,24,25,26]}],"properties":{"Node name for S&R":"PromptList CreateFromString"},"widgets_values":["1\n2\n3\n4\n5"],"widgets_values_named":{"text":"1\n2\n3\n4\n5"}},{"id":36,"type":"PrimitiveString","pos":[304.95662088274844,1872.018128026381],"size":[270,58],"flags":{},"order":1,"mode":0,"inputs":[{"localized_name":"值","name":"value","type":"STRING","widget":{"name":"value"},"link":null}],"outputs":[{"localized_name":"字符串","name":"STRING","type":"STRING","links":[49]}],"properties":{"Node name for S&R":"PrimitiveString"},"widgets_values":["aaa"],"widgets_values_named":{"value":"aaa"}},{"id":37,"type":"PrimitiveString","pos":[306.0566208827485,1998.518128026383],"size":[270,58],"flags":{},"order":2,"mode":0,"inputs":[{"localized_name":"值","name":"value","type":"STRING","widget":{"name":"value"},"link":null}],"outputs":[{"localized_name":"字符串","name":"STRING","type":"STRING","links":[50]}],"properties":{"Node name for S&R":"PrimitiveString"},"widgets_values":["bbb"],"widgets_values_named":{"value":"bbb"}},{"id":39,"type":"PromptList Show","pos":[1013.281169054703,1926.311579301839],"size":[227.36787522749455,108.81999999999994],"flags":{},"order":24,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","link":52}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":[]}],"properties":{"Node name for S&R":"PromptList Show"},"widgets_values":["[\n  \"aaa\",\n  \"bbb\"\n]"],"widgets_values_named":{"display_text":"[\n  \"aaa\",\n  \"bbb\"\n]"}},{"id":44,"type":"PromptList CreateFromStrings","pos":[300.51029132812596,1661.501324474916],"size":[306.93334045410154,154],"flags":{},"order":3,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","shape":7,"type":"STRING_PYLIST","link":null},{"localized_name":"inputcount","name":"inputcount","type":"INT","widget":{"name":"inputcount"},"link":null},{"localized_name":"text_0","name":"text_0","shape":7,"type":"STRING","widget":{"name":"text_0"},"link":null},{"localized_name":"text_1","name":"text_1","shape":7,"type":"STRING","widget":{"name":"text_1"},"link":null},{"localized_name":"text_2","name":"text_2","shape":7,"type":"STRING","widget":{"name":"text_2"},"link":null}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":[48]}],"properties":{"Node name for S&R":"PromptList CreateFromStrings"},"widgets_values":[3,"666","555","666"],"widgets_values_named":{"inputcount":3,"text_0":"666","text_1":"555","text_2":"666"}},{"id":45,"type":"PromptList CreateFromUpstream","pos":[629.4569676586914,1925.2813244749134],"size":[309.6999877929687,86],"flags":{},"order":17,"mode":0,"inputs":[{"localized_name":"text0","name":"texts.text0","type":"STRING","link":49},{"localized_name":"text1","name":"texts.text1","shape":7,"type":"STRING","link":50},{"localized_name":"text2","name":"texts.text2","shape":7,"type":"STRING","link":null}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":[52]}],"properties":{"Node name for S&R":"PromptList CreateFromUpstream"}},{"id":46,"type":"PromptList CreateFromStringsMulti","pos":[1015.0669615551748,1650.611324474915],"size":[400,190],"flags":{},"order":4,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","shape":7,"type":"STRING_PYLIST","link":null},{"localized_name":"inputcount","name":"inputcount","type":"INT","widget":{"name":"inputcount"},"link":null},{"localized_name":"text_0","name":"text_0","shape":7,"type":"STRING","widget":{"name":"text_0"},"link":null},{"localized_name":"text_1","name":"text_1","shape":7,"type":"STRING","widget":{"name":"text_1"},"link":null}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":null}],"properties":{"Node name for S&R":"PromptList CreateFromStringsMulti"},"widgets_values":[2,"",""],"widgets_values_named":{"inputcount":2,"text_0":"","text_1":""}},{"id":48,"type":"MarkdownNote","pos":[-35.81194844482211,950.985514474918],"size":[210,92.66999999999996],"flags":{},"order":5,"mode":0,"inputs":[],"outputs":[],"properties":{},"widgets_values":["## PromptList 的若干方法\n\nPromptList 本质是 Python List"],"widgets_values_named":{"text":"## PromptList 的若干方法\n\nPromptList 本质是 Python List"},"color":"#432","bgcolor":"#653"},{"id":49,"type":"MarkdownNote","pos":[-29.41938844482207,1659.026374474917],"size":[236.17230000000018,163.66070000000002],"flags":{},"order":6,"mode":0,"inputs":[],"outputs":[],"properties":{},"widgets_values":["## PromptList 的四种创建节点\n\n均支持动态数量\n- CreateFromString\n- CreateFromStrings\n- CreateFromStringsMulti\n- CreateFromUpstream"],"widgets_values_named":{"text":"## PromptList 的四种创建节点\n\n均支持动态数量\n- CreateFromString\n- CreateFromStrings\n- CreateFromStringsMulti\n- CreateFromUpstream"},"color":"#432","bgcolor":"#653"},{"id":50,"type":"MarkdownNote","pos":[-27.57732382682243,2155.97043218292],"size":[231.7800000000001,124.13],"flags":{},"order":7,"mode":0,"inputs":[],"outputs":[],"properties":{},"widgets_values":["## PromptList 使用场景一，衣柜\n\n列表的创建可以在旧列表的基础上加工，可以使用模板语法。\n\n从而轻松实现追加、替换、清空功能"],"widgets_values_named":{"text":"## PromptList 使用场景一，衣柜\n\n列表的创建可以在旧列表的基础上加工，可以使用模板语法。\n\n从而轻松实现追加、替换、清空功能"},"color":"#432","bgcolor":"#653"},{"id":51,"type":"PromptList CreateFromStringsMulti","pos":[688.2672761731736,2159.9725321829224],"size":[400,406],"flags":{},"order":19,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","shape":7,"type":"STRING_PYLIST","link":67},{"localized_name":"inputcount","name":"inputcount","type":"INT","widget":{"name":"inputcount"},"link":null},{"localized_name":"text_0","name":"text_0","shape":7,"type":"STRING","widget":{"name":"text_0"},"link":null},{"localized_name":"text_1","name":"text_1","shape":7,"type":"STRING","widget":{"name":"text_1"},"link":null},{"localized_name":"text_2","name":"text_2","shape":7,"type":"STRING","widget":{"name":"text_2"},"link":null},{"name":"text_3","type":"STRING","widget":{"name":"text_3"},"link":null},{"name":"text_4","type":"STRING","widget":{"name":"text_4"},"link":null},{"name":"text_5","type":"STRING","widget":{"name":"text_5"},"link":null}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":[62,71]}],"properties":{"Node name for S&R":"PromptList CreateFromStringsMulti"},"widgets_values":[6,"这是角色的头","角色的服装","角色的表情","","镜头","场景"],"widgets_values_named":{"inputcount":6,"text_0":"这是角色的头","text_1":"角色的服装","text_2":"角色的表情","text_3":"","text_4":"镜头","text_5":"场景"}},{"id":55,"type":"PromptList JoinToString","pos":[1076.7253229393407,2651.9619704809197],"size":[270,58],"flags":{},"order":28,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","link":66},{"localized_name":"separator","name":"separator","type":"STRING","widget":{"name":"separator"},"link":null}],"outputs":[{"localized_name":"joined_text","name":"joined_text","type":"STRING","links":[55]}],"properties":{"Node name for S&R":"PromptList JoinToString"},"widgets_values":[", "],"widgets_values_named":{"separator":", "}},{"id":56,"type":"PreviewAny","pos":[1073.2323394682649,2781.6413754395962],"size":[295.0157024793391,203.7694214876035],"flags":{},"order":29,"mode":0,"inputs":[{"localized_name":"源","name":"source","type":"*","link":55}],"outputs":[{"localized_name":"字符串","name":"STRING","type":"STRING","links":[]}],"properties":{"Node name for S&R":"PreviewAny"},"widgets_values":[],"widgets_values_named":{}},{"id":57,"type":"PromptList SetItem","pos":[724.7179121955393,2650.902377918933],"size":[290.72727272727275,112],"flags":{},"order":27,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","link":65},{"localized_name":"index","name":"index","type":"INT","widget":{"name":"index"},"link":null},{"localized_name":"new_value","name":"new_value","type":"STRING","widget":{"name":"new_value"},"link":null}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":[66]}],"properties":{"Node name for S&R":"PromptList SetItem"},"widgets_values":[4,"再更换为镜头C"],"widgets_values_named":{"index":4,"new_value":"再更换为镜头C"}},{"id":58,"type":"PreviewAny","pos":[1122.6750212864445,2160.60788535695],"size":[295.0157024793391,203.7694214876035],"flags":{},"order":26,"mode":0,"inputs":[{"localized_name":"源","name":"source","type":"*","link":71}],"outputs":[{"localized_name":"字符串","name":"STRING","type":"STRING","links":[]}],"properties":{"Node name for S&R":"PreviewAny"},"widgets_values":[],"widgets_values_named":{}},{"id":59,"type":"PromptList CreateFromStringsMulti","pos":[248.12917617317493,2651.9788321829215],"size":[400,352],"flags":{},"order":25,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","shape":7,"type":"STRING_PYLIST","link":62},{"localized_name":"inputcount","name":"inputcount","type":"INT","widget":{"name":"inputcount"},"link":null},{"localized_name":"text_0","name":"text_0","shape":7,"type":"STRING","widget":{"name":"text_0"},"link":null},{"localized_name":"text_1","name":"text_1","shape":7,"type":"STRING","widget":{"name":"text_1"},"link":null},{"localized_name":"text_2","name":"text_2","shape":7,"type":"STRING","widget":{"name":"text_2"},"link":null},{"name":"text_3","type":"STRING","widget":{"name":"text_3"},"link":null},{"name":"text_4","type":"STRING","widget":{"name":"text_4"},"link":null}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":[65]}],"properties":{"Node name for S&R":"PromptList CreateFromStringsMulti"},"widgets_values":[5,"{{item}}","{{item}}, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的","把原来的表情删掉更换成表情2","{{item}}","镜头B"],"widgets_values_named":{"inputcount":5,"text_0":"{{item}}","text_1":"{{item}}, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的","text_2":"把原来的表情删掉更换成表情2","text_3":"{{item}}","text_4":"镜头B"}},{"id":65,"type":"PromptList CreateFromStringsMulti","pos":[249.04390344590166,2165.866186728375],"size":[407,406],"flags":{},"order":8,"mode":0,"inputs":[{"localized_name":"prompt_list","name":"prompt_list","shape":7,"type":"STRING_PYLIST","link":null},{"localized_name":"inputcount","name":"inputcount","type":"INT","widget":{"name":"inputcount"},"link":null},{"localized_name":"text_0","name":"text_0","shape":7,"type":"STRING","widget":{"name":"text_0"},"link":null},{"localized_name":"text_1","name":"text_1","shape":7,"type":"STRING","widget":{"name":"text_1"},"link":null},{"localized_name":"text_2","name":"text_2","shape":7,"type":"STRING","widget":{"name":"text_2"},"link":null},{"name":"text_3","type":"STRING","widget":{"name":"text_3"},"link":null},{"name":"text_4","type":"STRING","widget":{"name":"text_4"},"link":null},{"name":"text_5","type":"STRING","widget":{"name":"text_5"},"link":null}],"outputs":[{"localized_name":"prompt_list","name":"prompt_list","type":"STRING_PYLIST","links":[67]}],"properties":{"Node name for S&R":"PromptList CreateFromStringsMulti"},"widgets_values":[6,"一个小技巧是，你可以在初始节点之前放一个纯注释节点来解释每一项。\n反正后面会被覆盖掉。","注释-服装","注释-表情","注释-动作（我们这里假设初始不写动作，后面有需要了再补充）","注释-镜头","注释-场景"],"widgets_values_named":{"inputcount":6,"text_0":"一个小技巧是，你可以在初始节点之前放一个纯注释节点来解释每一项。\n反正后面会被覆盖掉。","text_1":"注释-服装","text_2":"注释-表情","text_3":"注释-动作（我们这里假设初始不写动作，后面有需要了再补充）","text_4":"注释-镜头","text_5":"注释-场景"}},{"id":66,"type":"JoinStringMulti","pos":[606.7510813170445,3162.2674739737467],"size":[270,150],"flags":{},"order":20,"mode":0,"inputs":[{"localized_name":"string_1","name":"string_1","type":"STRING","link":68},{"localized_name":"string_2","name":"string_2","shape":7,"type":"STRING","link":69},{"localized_name":"inputcount","name":"inputcount","type":"INT","widget":{"name":"inputcount"},"link":null},{"localized_name":"delimiter","name":"delimiter","type":"STRING","widget":{"name":"delimiter"},"link":null},{"localized_name":"return_list","name":"return_list","type":"BOOLEAN","widget":{"name":"return_list"},"link":null}],"outputs":[{"localized_name":"string","name":"string","type":"STRING","links":null}],"properties":{"Node name for S&R":"JoinStringMulti"},"widgets_values":[2," ",true,null],"widgets_values_named":{"inputcount":2,"delimiter":" ","return_list":true,"Update inputs":null}},{"id":68,"type":"PrimitiveString","pos":[253.09004780974823,3112.4702634253854],"size":[270,58],"flags":{},"order":9,"mode":0,"inputs":[{"localized_name":"值","name":"value","type":"STRING","widget":{"name":"value"},"link":null}],"outputs":[{"localized_name":"字符串","name":"STRING","type":"STRING","links":[68]}],"properties":{"Node name for S&R":"PrimitiveString"},"widgets_values":["aaa"],"widgets_values_named":{"value":"aaa"}},{"id":69,"type":"PrimitiveString","pos":[259.1900478097483,3264.970263425387],"size":[270,58],"flags":{},"order":10,"mode":0,"inputs":[{"localized_name":"值","name":"value","type":"STRING","widget":{"name":"value"},"link":null}],"outputs":[{"localized_name":"字符串","name":"STRING","type":"STRING","links":[69]}],"properties":{"Node name for S&R":"PrimitiveString"},"widgets_values":["bbb"],"widgets_values_named":{"value":"bbb"}},{"id":70,"type":"MarkdownNote","pos":[-25.67406606327728,3107.18896896483],"size":[231.7800000000001,124.13],"flags":{},"order":11,"mode":0,"inputs":[],"outputs":[],"properties":{},"widgets_values":["其实和 comfyui-kjnodes 的 Join String Multi 节点挺像的，开发过程中也参考了其实现"],"widgets_values_named":{"text":"其实和 comfyui-kjnodes 的 Join String Multi 节点挺像的，开发过程中也参考了其实现"},"color":"#432","bgcolor":"#653"}],"links":[[9,11,0,19,0,"STRING"],[10,12,0,20,0,"PROMPT_LIST"],[14,22,0,23,0,"STRING"],[22,33,0,5,0,"STRING_PYLIST"],[23,33,0,10,0,"STRING_PYLIST"],[24,33,0,11,0,"STRING_PYLIST"],[25,33,0,12,0,"STRING_PYLIST"],[26,33,0,22,0,"STRING_PYLIST"],[48,44,0,25,0,"STRING_PYLIST"],[52,45,0,39,0,"STRING_PYLIST"],[55,55,0,56,0,"STRING"],[49,36,0,45,0,"STRING"],[50,37,0,45,1,"STRING"],[62,51,0,59,0,"STRING_PYLIST"],[65,59,0,57,0,"STRING_PYLIST"],[66,57,0,55,0,"STRING_PYLIST"],[67,65,0,51,0,"STRING_PYLIST"],[68,68,0,66,0,"STRING"],[69,69,0,66,1,"STRING"],[71,51,0,58,0,"STRING_PYLIST"]],"groups":[{"id":1,"title":"Group","bounding":[-45.81194844482211,880.985514474918,1636.2562914769044,686.0519557360127],"color":"#3f789e","flags":{}},{"id":2,"title":"Group","bounding":[-42.34758844482207,1580.611324474915,1467.414549999997,485.9068035514681],"color":"#3f789e","flags":{}},{"id":3,"title":"Group","bounding":[-37.57732382682243,2084.55788535695,1472.5280475926058,930.6309468259715],"color":"#3f789e","flags":{}},{"id":4,"title":"Group","bounding":[-35.674066063277294,3037.18896896483,922.4251473803221,295.7812944605571],"color":"#3f789e","flags":{}}],"config":{},"extra":{"ds":{"scale":0.42409761837248483,"offset":[734.9041707800566,-583.84093815313]}},"version":0.4}
+{
+  "id": "02816e3e-f66f-4fe0-8918-ab040d4de0f8",
+  "revision": 0,
+  "last_node_id": 75,
+  "last_link_id": 79,
+  "nodes": [
+    {
+      "id": 5,
+      "type": "PromptList Show",
+      "pos": [
+        518.0826690546999,
+        892.0826793018407
+      ],
+      "size": [
+        229.78787522749462,
+        142.69999999999982
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList Show"
+      },
+      "widgets_values": [
+        "[\n  \"1\",\n  \"2\",\n  \"3\",\n  \"4\",\n  \"5\"\n]"
+      ],
+      "widgets_values_named": {
+        "display_text": "[\n  \"1\",\n  \"2\",\n  \"3\",\n  \"4\",\n  \"5\"\n]"
+      }
+    },
+    {
+      "id": 11,
+      "type": "PromptList GetItem",
+      "pos": [
+        978.9430248502651,
+        874.8190247563854
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList GetItem"
+      },
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "index": 1
+      }
+    },
+    {
+      "id": 12,
+      "type": "PromptList SetItem",
+      "pos": [
+        978.7758612139015,
+        1042.638133847298
+      ],
+      "size": [
+        287,
+        112
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList SetItem"
+      },
+      "widgets_values": [
+        1,
+        "22222"
+      ],
+      "widgets_values_named": {
+        "index": 1,
+        "new_value": "22222"
+      }
+    },
+    {
+      "id": 19,
+      "type": "PreviewAny",
+      "pos": [
+        1275.7581430320872,
+        842.7017702109318
+      ],
+      "size": [
+        233.70000000000005,
+        122
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 20,
+      "type": "PreviewAny",
+      "pos": [
+        1277.0658430320877,
+        1020.7171702109346
+      ],
+      "size": [
+        227.60000000000014,
+        193.5181818181818
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 22,
+      "type": "PromptList JoinToString",
+      "pos": [
+        992.1040612139018,
+        1328.0439793018436
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "joined_text",
+          "type": "STRING",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList JoinToString"
+      },
+      "widgets_values": [
+        ", "
+      ],
+      "widgets_values_named": {
+        "separator": ", "
+      }
+    },
+    {
+      "id": 23,
+      "type": "PreviewAny",
+      "pos": [
+        1278.1786430320863,
+        1304.732570210932
+      ],
+      "size": [
+        244.5999999999999,
+        122
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 25,
+      "type": "PromptList Show",
+      "pos": [
+        2388.3379875835976,
+        854.767668178821
+      ],
+      "size": [
+        227.36787522749455,
+        108.81999999999994
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "link": 48
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList Show"
+      },
+      "widgets_values": [
+        "[\n  \"666\",\n  \"555\",\n  \"666\"\n]"
+      ],
+      "widgets_values_named": {
+        "display_text": "[\n  \"666\",\n  \"555\",\n  \"666\"\n]"
+      }
+    },
+    {
+      "id": 33,
+      "type": "PromptList CreateFromString",
+      "pos": [
+        269.26274224638587,
+        1093.498401935476
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "shape": 7,
+          "type": "STRING_PYLIST",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": [
+            22,
+            24,
+            25,
+            26,
+            72
+          ]
+        },
+        {
+          "name": "joined_text",
+          "type": "STRING",
+          "links": [
+            73
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList CreateFromString"
+      },
+      "widgets_values": [
+        "1\n2\n3\n4\n5"
+      ],
+      "widgets_values_named": {
+        "text": "1\n2\n3\n4\n5"
+      }
+    },
+    {
+      "id": 36,
+      "type": "PrimitiveString",
+      "pos": [
+        1649.1471666843688,
+        1369.8101259942698
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            49
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "aaa"
+      ],
+      "widgets_values_named": {
+        "value": "aaa"
+      }
+    },
+    {
+      "id": 37,
+      "type": "PrimitiveString",
+      "pos": [
+        1652.4471666843694,
+        1480.6737623579097
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            50
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "bbb"
+      ],
+      "widgets_values_named": {
+        "value": "bbb"
+      }
+    },
+    {
+      "id": 39,
+      "type": "PromptList Show",
+      "pos": [
+        2389.3262603108683,
+        1385.4490318151832
+      ],
+      "size": [
+        227.36787522749455,
+        108.81999999999994
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "link": 52
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList Show"
+      },
+      "widgets_values": [
+        "[\n  \"aaa\",\n  \"bbb\"\n]"
+      ],
+      "widgets_values_named": {
+        "display_text": "[\n  \"aaa\",\n  \"bbb\"\n]"
+      }
+    },
+    {
+      "id": 44,
+      "type": "PromptList CreateFromStrings",
+      "pos": [
+        1939.73810985702,
+        851.2769588064416
+      ],
+      "size": [
+        306.93334045410154,
+        174
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "shape": 7,
+          "type": "STRING_PYLIST",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": [
+            48
+          ]
+        },
+        {
+          "name": "joined_text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList CreateFromStrings"
+      },
+      "widgets_values": [
+        3,
+        "666",
+        "555",
+        "666"
+      ],
+      "widgets_values_named": {
+        "inputcount": 3,
+        "text_0": "666",
+        "text_1": "555",
+        "text_2": "666"
+      }
+    },
+    {
+      "id": 45,
+      "type": "PromptList CreateFromUpstream",
+      "pos": [
+        1952.7747861875864,
+        1383.5096860791643
+      ],
+      "size": [
+        309.6999877929687,
+        106
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "texts.text0",
+          "type": "STRING",
+          "link": 49
+        },
+        {
+          "name": "texts.text1",
+          "shape": 7,
+          "type": "STRING",
+          "link": 50
+        },
+        {
+          "name": "texts.text2",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "prompt_list",
+          "shape": 7,
+          "type": "STRING_PYLIST",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": [
+            52
+          ]
+        },
+        {
+          "name": "joined_text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList CreateFromUpstream"
+      }
+    },
+    {
+      "id": 46,
+      "type": "PromptList CreateFromStringsMulti",
+      "pos": [
+        1947.544780084066,
+        1091.9569588064417
+      ],
+      "size": [
+        303.30578512396687,
+        210
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "shape": 7,
+          "type": "STRING_PYLIST",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": [
+            74
+          ]
+        },
+        {
+          "name": "joined_text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList CreateFromStringsMulti"
+      },
+      "widgets_values": [
+        2,
+        "7777",
+        "8888"
+      ],
+      "widgets_values_named": {
+        "inputcount": 2,
+        "text_0": "7777",
+        "text_1": "8888"
+      }
+    },
+    {
+      "id": 48,
+      "type": "MarkdownNote",
+      "pos": [
+        -31.4196484448221,
+        838.2498144749178
+      ],
+      "size": [
+        240.79999999999995,
+        277.4699999999999
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## (1) PromptList 的若干方法\n\nPromptList 本质是 Python List\n\n这里展示该类型的三个方法：\n\n- GetItem, 获取项\n- SetItem, 修改某项\n- JoinToString, 连接成为字符串\n  (不过一般优先使用节点自带的 joined_text 输出)"
+      ],
+      "widgets_values_named": {
+        "text": "## (1) PromptList 的若干方法\n\nPromptList 本质是 Python List\n\n这里展示该类型的三个方法：\n\n- GetItem, 获取项\n- SetItem, 修改某项\n- JoinToString, 连接成为字符串\n  (不过一般优先使用节点自带的 joined_text 输出)"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 49,
+      "type": "MarkdownNote",
+      "pos": [
+        1635.1084300840719,
+        849.9020088064426
+      ],
+      "size": [
+        237.2723000000001,
+        213.16070000000002
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## (2) PromptList 的四种创建节点\n\n均支持动态数量\n- CreateFromString\n  (见上章，此章不再重复)\n- CreateFromStrings\n- CreateFromStringsMulti\n- CreateFromUpstream"
+      ],
+      "widgets_values_named": {
+        "text": "## (2) PromptList 的四种创建节点\n\n均支持动态数量\n- CreateFromString\n  (见上章，此章不再重复)\n- CreateFromStrings\n- CreateFromStringsMulti\n- CreateFromUpstream"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 50,
+      "type": "MarkdownNote",
+      "pos": [
+        -27.577323826822422,
+        1682.0229462919199
+      ],
+      "size": [
+        246.58658381506484,
+        336.73979255018605
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## (3) 使用场景一，衣柜\n\n列表的创建可以在旧列表的基础上加工。\n\n可以使用模板语法:\n\n- 轻松实现对旧元素的追加、替换、清空功能\n- 批量修改元素，而无需大量使用 setItems\n\n实战中可以混用:\n\n- 模板编辑\n- setItem\n- 将列表 joined_text 后重新作为列表的元素"
+      ],
+      "widgets_values_named": {
+        "text": "## (3) 使用场景一，衣柜\n\n列表的创建可以在旧列表的基础上加工。\n\n可以使用模板语法:\n\n- 轻松实现对旧元素的追加、替换、清空功能\n- 批量修改元素，而无需大量使用 setItems\n\n实战中可以混用:\n\n- 模板编辑\n- setItem\n- 将列表 joined_text 后重新作为列表的元素"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 51,
+      "type": "PromptList CreateFromStringsMulti",
+      "pos": [
+        688.2672761731742,
+        1686.0250462919223
+      ],
+      "size": [
+        400,
+        372.0000000000001
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "shape": 7,
+          "type": "STRING_PYLIST",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": [
+            75
+          ]
+        },
+        {
+          "name": "joined_text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList CreateFromStringsMulti"
+      },
+      "widgets_values": [
+        5,
+        "角色的身份",
+        "角色的头发",
+        "角色的服装",
+        "角色的表情",
+        ""
+      ],
+      "widgets_values_named": {
+        "inputcount": 5,
+        "text_0": "角色的身份",
+        "text_1": "角色的头发",
+        "text_2": "角色的服装",
+        "text_3": "角色的表情",
+        "text_4": ""
+      }
+    },
+    {
+      "id": 56,
+      "type": "PreviewAny",
+      "pos": [
+        910.8503394682631,
+        2158.6218895485963
+      ],
+      "size": [
+        295.0157024793391,
+        203.7694214876035
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 79
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 57,
+      "type": "PromptList SetItem",
+      "pos": [
+        1157.9059121955422,
+        1690.6527102097502
+      ],
+      "size": [
+        290.72727272727275,
+        112
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "link": 75
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": [
+            76,
+            77
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList SetItem"
+      },
+      "widgets_values": [
+        3,
+        "再更换为表情2"
+      ],
+      "widgets_values_named": {
+        "index": 3,
+        "new_value": "再更换为表情2"
+      }
+    },
+    {
+      "id": 58,
+      "type": "PreviewAny",
+      "pos": [
+        1163.936021286444,
+        1862.3523994659497
+      ],
+      "size": [
+        295.0157024793391,
+        203.7694214876035
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 76
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 59,
+      "type": "PromptList CreateFromStringsMulti",
+      "pos": [
+        -0.7678238268252964,
+        2167.3833462919215
+      ],
+      "size": [
+        400,
+        372.0000000000001
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "shape": 7,
+          "type": "STRING_PYLIST",
+          "link": 77
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": []
+        },
+        {
+          "name": "joined_text",
+          "type": "STRING",
+          "links": [
+            78
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList CreateFromStringsMulti"
+      },
+      "widgets_values": [
+        5,
+        "{{item}}",
+        "{{item}}",
+        "{{item}}, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的",
+        "再把原来的表情删掉更换成表情3",
+        ""
+      ],
+      "widgets_values_named": {
+        "inputcount": 5,
+        "text_0": "{{item}}",
+        "text_1": "{{item}}",
+        "text_2": "{{item}}, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的",
+        "text_3": "再把原来的表情删掉更换成表情3",
+        "text_4": ""
+      }
+    },
+    {
+      "id": 65,
+      "type": "PromptList CreateFromStringsMulti",
+      "pos": [
+        249.04390344590152,
+        1691.918700837375
+      ],
+      "size": [
+        407,
+        372.0000000000001
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "shape": 7,
+          "type": "STRING_PYLIST",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": []
+        },
+        {
+          "name": "joined_text",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList CreateFromStringsMulti"
+      },
+      "widgets_values": [
+        5,
+        "这是一个角色卡\n小技巧是，你可以在初始节点之前放一个纯注释节点来解释每一项。",
+        "注释-头发和面部",
+        "注释-服装",
+        "注释-表情",
+        "注释-动作（后一个节点为空，表示暂时不需要补充动作，后面有需要了再补充）"
+      ],
+      "widgets_values_named": {
+        "inputcount": 5,
+        "text_0": "这是一个角色卡\n小技巧是，你可以在初始节点之前放一个纯注释节点来解释每一项。",
+        "text_1": "注释-头发和面部",
+        "text_2": "注释-服装",
+        "text_3": "注释-表情",
+        "text_4": "注释-动作（后一个节点为空，表示暂时不需要补充动作，后面有需要了再补充）"
+      }
+    },
+    {
+      "id": 70,
+      "type": "MarkdownNote",
+      "pos": [
+        1636.6790560917234,
+        1682.9885636008303
+      ],
+      "size": [
+        234.44200000000012,
+        203.98999999999967
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## (4) 其他补充\n\n其实和 comfyui-kjnodes 的 Join String Multi 节点挺像的，开发过程中也参考了其实现"
+      ],
+      "widgets_values_named": {
+        "text": "## (4) 其他补充\n\n其实和 comfyui-kjnodes 的 Join String Multi 节点挺像的，开发过程中也参考了其实现"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 71,
+      "type": "PreviewAny",
+      "pos": [
+        267.19174303208854,
+        848.3716702109332
+      ],
+      "size": [
+        227.60000000000014,
+        193.5181818181818
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 72
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 72,
+      "type": "PreviewAny",
+      "pos": [
+        443.22414303208933,
+        1337.6323702109348
+      ],
+      "size": [
+        227.60000000000014,
+        193.5181818181818
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 73
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 73,
+      "type": "PromptList Show",
+      "pos": [
+        2385.2282355174816,
+        1095.0776681788202
+      ],
+      "size": [
+        227.36787522749455,
+        108.81999999999994
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "link": 74
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList Show"
+      },
+      "widgets_values": [
+        "[\n  \"7777\",\n  \"8888\"\n]"
+      ],
+      "widgets_values_named": {
+        "display_text": "[\n  \"7777\",\n  \"8888\"\n]"
+      }
+    },
+    {
+      "id": 74,
+      "type": "PromptList CreateFromStringsMulti",
+      "pos": [
+        460.2191761731748,
+        2159.7283462919204
+      ],
+      "size": [
+        400,
+        372.0000000000001
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt_list",
+          "shape": 7,
+          "type": "STRING_PYLIST",
+          "link": null
+        },
+        {
+          "name": "text_2",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "text_2"
+          },
+          "link": 78
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "type": "STRING_PYLIST",
+          "links": []
+        },
+        {
+          "name": "joined_text",
+          "type": "STRING",
+          "links": [
+            79
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptList CreateFromStringsMulti"
+      },
+      "widgets_values": [
+        5,
+        "质量",
+        "主体, 1girl, 1boy, 相拥，左边的女孩",
+        "  beautiful girl",
+        "右侧的男孩, 男孩的细节",
+        "场景, 画质收束，自然语言"
+      ],
+      "widgets_values_named": {
+        "inputcount": 5,
+        "text_0": "质量",
+        "text_1": "主体, 1girl, 1boy, 相拥，左边的女孩",
+        "text_2": "  beautiful girl",
+        "text_3": "右侧的男孩, 男孩的细节",
+        "text_4": "场景, 画质收束，自然语言"
+      }
+    }
+  ],
+  "links": [
+    [
+      9,
+      11,
+      0,
+      19,
+      0,
+      "STRING"
+    ],
+    [
+      10,
+      12,
+      0,
+      20,
+      0,
+      "PROMPT_LIST"
+    ],
+    [
+      14,
+      22,
+      0,
+      23,
+      0,
+      "STRING"
+    ],
+    [
+      22,
+      33,
+      0,
+      5,
+      0,
+      "STRING_PYLIST"
+    ],
+    [
+      24,
+      33,
+      0,
+      11,
+      0,
+      "STRING_PYLIST"
+    ],
+    [
+      25,
+      33,
+      0,
+      12,
+      0,
+      "STRING_PYLIST"
+    ],
+    [
+      26,
+      33,
+      0,
+      22,
+      0,
+      "STRING_PYLIST"
+    ],
+    [
+      48,
+      44,
+      0,
+      25,
+      0,
+      "STRING_PYLIST"
+    ],
+    [
+      52,
+      45,
+      0,
+      39,
+      0,
+      "STRING_PYLIST"
+    ],
+    [
+      49,
+      36,
+      0,
+      45,
+      0,
+      "STRING"
+    ],
+    [
+      50,
+      37,
+      0,
+      45,
+      1,
+      "STRING"
+    ],
+    [
+      72,
+      33,
+      0,
+      71,
+      0,
+      "STRING_PYLIST"
+    ],
+    [
+      73,
+      33,
+      1,
+      72,
+      0,
+      "STRING"
+    ],
+    [
+      74,
+      46,
+      0,
+      73,
+      0,
+      "STRING_PYLIST"
+    ],
+    [
+      75,
+      51,
+      0,
+      57,
+      0,
+      "STRING_PYLIST"
+    ],
+    [
+      76,
+      57,
+      0,
+      58,
+      0,
+      "STRING_PYLIST"
+    ],
+    [
+      77,
+      57,
+      0,
+      59,
+      0,
+      "STRING_PYLIST"
+    ],
+    [
+      78,
+      59,
+      1,
+      74,
+      1,
+      "STRING"
+    ],
+    [
+      79,
+      74,
+      1,
+      56,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Group",
+      "bounding": [
+        -41.4196484448221,
+        768.2498144749178,
+        1643.5767914769046,
+        800.2517557360129
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Group",
+      "bounding": [
+        1622.180230084072,
+        771.4869588064405,
+        1479.1273499999973,
+        796.2960035514682
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Group",
+      "bounding": [
+        -37.57732382682241,
+        1610.61039946595,
+        1643.212438271606,
+        1059.0150514439713
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Group",
+      "bounding": [
+        1626.6790560917234,
+        1612.9885636008305,
+        922.4251473803221,
+        295.7812944605571
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7513148009015782,
+      "offset": [
+        266.4246499927602,
+        -959.2994638488918
+      ]
+    },
+    "frontendVersion": "1.57.4"
+  },
+  "version": 0.4,
+  "seed_widgets": {}
+}
