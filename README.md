@@ -12,16 +12,15 @@ The length of the list and the meaning of the indices are determined by you. Her
 
 | Index | Slot |
 | --- | --- |
-| 0 | character / head |
-| 1 | outfit |
-| 2 | expression |
-| 3 | action |
-| 4 | camera |
-| 5 | scene |
+| 0 | identity (who the character is) |
+| 1 | hair / face |
+| 2 | outfit |
+| 3 | expression |
+| 4 | action |
 
 You can customize them as you wish, for example by making more detailed divisions: shirts, jackets, pants, socks, shoes (similar to the Kisekae plugin, but with stronger and more flexible customization capabilities. You don't have to pay attention to those categories that you don't use)
 
-A character is described once, then "change the outfit" or "change the camera" becomes an extra stage that edits one or two slots — nothing gets re-typed, and any stage can be muted to see its effect. The [demo workflow](./examples/prompt-list-demo.json) is built this way.
+A character is described once, then "change the outfit" or "change the expression" becomes an extra stage that edits one or two slots — nothing gets re-typed, and any stage can be muted to see its effect. The [tutorial canvas](#the-tutorial-canvas) is built exactly this way.
 
 **A prompt bank.** The index is just "which variant I want": type a set of prompts once, keep them on the canvas, and let `Get Item` hand one of them to the text encoder.
 
@@ -52,6 +51,16 @@ ComfyUI already has list execution, where an input list makes downstream nodes r
 4. Restart ComfyUI.
 
 All nodes are registered under the **Prompt List** category.
+
+## Start with the tutorial
+
+The demo canvas ships as a ComfyUI template, so the quickest way to learn the pack is to open it:
+
+1. Click **Templates** in the ComfyUI interface.
+2. In the left panel of the Templates window, scroll down to `prompt-list` and click it.
+3. Choose `prompt-list-demo`.
+
+The canvas is split into four numbered areas and carries its own notes; the [walkthrough](#walkthrough-a-character-in-slots) below follows area ③ line by line. If your frontend does not list the pack there yet, see [the tutorial canvas](#the-tutorial-canvas) for the direct way to open the file.
 
 ## What you can do with it
 
@@ -286,111 +295,114 @@ Some concrete results:
 
 ## Walkthrough: a character in slots
 
-This is the "wardrobe" chain from the demo workflow. Six slots, five stages, each stage one node.
+This is area **③** of the tutorial canvas, end to end. Five slots — identity, hair, outfit, expression, action — and five nodes.
 
-### Stage 0 — skeleton of comments
+### Stage 0 — a standalone annotation node
 
-A `Create From Strings (Multi)` with six boxes. Every box is just a comment naming what the slot is for:
+A `Create From Strings (Multi)` whose five boxes are only comments, deliberately left unconnected:
 
 ```text
-box 0  一个小技巧是，你可以在初始节点之前放一个纯注释节点来解释每一项。
-       反正后面会被覆盖掉。
-box 1  注释-服装
-box 2  注释-表情
-box 3  注释-动作（我们这里假设初始不写动作，后面有需要了再补充）
-box 4  注释-镜头
-box 5  注释-场景
+box 0  这是一个角色卡
+       小技巧是，你可以在初始节点之前放一个纯注释节点来解释每一项。
+box 1  注释-头发和面部
+box 2  注释-服装
+box 3  注释-表情
+box 4  注释-动作（后一个节点为空，表示暂时不需要补充动作，后面有需要了再补充）
 ```
 
-Nothing here survives — and that is the point. The canvas now documents its own layout: anyone reading the graph can see that index 3 is the action slot, even though it is empty.
+Nothing from this node is used anywhere. It exists so the canvas documents itself: whoever opens the workflow can read what each index means without hunting for another node.
 
 ### Stage 1 — base settings
 
-Another `Create From Strings (Multi)`, six plain boxes, `prompt_list` fed from stage 0. Plain text overwrites, so the whole skeleton is replaced in one go:
+The real list starts in another `Create From Strings (Multi)`, with five plain boxes:
 
 ```text
-box 0  这是角色的头
-box 1  角色的服装
-box 2  角色的表情
-box 3  (empty)          ← the action slot is deliberately left empty
-box 4  镜头
-box 5  场景
+box 0  角色的身份
+box 1  角色的头发
+box 2  角色的服装
+box 3  角色的表情
+box 4  (empty)          ← the action slot is deliberately left empty for now
 ```
 
 ```text
-list → ["这是角色的头", "角色的服装", "角色的表情", "", "镜头", "场景"]
+list → ["角色的身份", "角色的头发", "角色的服装", "角色的表情", ""]
 ```
 
-### Stage 2 — new outfit, new camera
+### Stage 2 — change a single slot
 
-Now only the slots that change get a box, and the list has six items while the node has five boxes:
+`Set Item`, index `3`, value `再更换为表情2`. Only the expression changes; the other four slots are not touched.
 
 ```text
-keep       box 0  {{item}}
-append     box 1  {{item}}, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的
-overwrite  box 2  把原来的表情删掉更换成表情2
-keep       box 3  {{item}}                    ← the action slot stays empty
-overwrite  box 4  镜头B
-keep       no box for slot 5                 ← 场景 survives untouched
+list → ["角色的身份", "角色的头发", "角色的服装", "再更换为表情2", ""]
+```
+
+### Stage 3 — a template layer that edits several slots
+
+A third `Create From Strings (Multi)` receives that list. Only the slots that change get a real box:
+
+```text
+keep       box 0  {{item}}                                     → 角色的身份
+keep       box 1  {{item}}                                     → 角色的头发
+append     box 2  {{item}}, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的
+overwrite  box 3  再把原来的表情删掉更换成表情3
+clear      box 4  (empty)                                      → the action slot stays empty
 ```
 
 ```text
-list → ["这是角色的头",
+list → ["角色的身份",
+        "角色的头发",
         "角色的服装, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的",
-        "把原来的表情删掉更换成表情2",
-        "",
-        "镜头B",
-        "场景"]
+        "再把原来的表情删掉更换成表情3",
+        ""]
 ```
 
-Two different ways of saying "don't touch this" — `{{item}}` for a slot you kept a box for, and simply not writing the box at all — and they matter here: five boxes, six items.
+This is the "batch edit" half of the workflow: one row of boxes edits several slots at once, so the slots do not need a chain of `Set Item` nodes.
 
-### Stage 3 — one slot, without a row of boxes
+### Stage 4 — feed the joined text back in as one item
 
-`Set Item`, index `4`, value `再更换为镜头C`. The camera slot changes; nothing else is touched.
+The layer's `joined_text` is wired into `text_2` of a fourth `Create From Strings (Multi)`, which assembles the outer prompt:
 
 ```text
-list → ["这是角色的头",
-        "角色的服装, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的",
-        "把原来的表情删掉更换成表情2",
-        "",
-        "再更换为镜头C",
-        "场景"]
+box 0  质量
+box 1  主体, 1girl, 1boy, 相拥，左边的女孩
+box 2  ← joined_text of the wardrobe layer
+box 3  右侧的男孩, 男孩的细节
+box 4  场景, 画质收束，自然语言
 ```
-
-### Stage 4 — flatten
-
-`Join To String` with the default `", "` separator:
 
 ```text
-这是角色的头, 角色的服装, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的, 把原来的表情删掉更换成表情2, 再更换为镜头C, 场景
+list → ["质量",
+        "主体, 1girl, 1boy, 相拥，左边的女孩",
+        "角色的身份,角色的头发,角色的服装, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的,再把原来的表情删掉更换成表情3",
+        "右侧的男孩, 男孩的细节",
+        "场景, 画质收束，自然语言"]
+
+joined_text → 质量,主体, 1girl, 1boy, 相拥，左边的女孩,角色的身份,角色的头发,角色的服装, 服装的基础上新增一些小细节, 或新增墨镜和帽子啥的,再把原来的表情删掉更换成表情3,右侧的男孩, 男孩的细节,场景, 画质收束，自然语言
 ```
 
-Which is ready for a text encoder. The action slot is empty, and `Join To String` simply leaves it out — an empty tag adds noise and weakens its neighbours, so it is dropped instead of turning into `, ,`.
-
-The join comes last on purpose — `Set Item` outputs a list too, and a create node's own `joined_text` only reflects that node's output, not later edits.
+That last move is the one worth copying: a whole character card becomes **one item** of a bigger list, so the outer structure (quality / subject / character / second character / scene) stays readable while the card keeps being edited by its own chain. It is the prompt-list version of `[...角色卡]` from the design notes.
 
 ### What this buys you
 
-- **One stage per idea.** "Base character", "new outfit", "different camera" are separate nodes, so each can be muted, bypassed or duplicated without re-typing anything.
+- **One stage per idea.** "Base character", "different expression", "extra outfit detail" are separate nodes, so each can be muted, bypassed or duplicated without re-typing anything.
 - **Only the changing slots get written.** `{{item}}` and a missing box both mean "leave it", so a stage is as small as it needs to be.
 - **Bulk and single both available.** A create node with `prompt_list` edits many slots from one row of boxes; `Set Item` edits exactly one.
 - **The list is inspectable.** Drop a `PromptList Show` anywhere to see the JSON, and put a core `Preview Any` on the joined text.
 
-## The demo workflow
+## The tutorial canvas
 
-[`examples/prompt-list-demo.json`](./examples/prompt-list-demo.json) is one canvas covering everything above. Drag the file onto the ComfyUI canvas, or use *Workflow → Open*.
+[`examples/prompt-list-demo.json`](./examples/prompt-list-demo.json) is one canvas covering everything above, split into four numbered areas that match the notes drawn on it:
 
-It is laid out in four framed areas, top to bottom:
-
-| Area | Shows | What you should see |
+| Area | Teaches | What you should see |
 | --- | --- | --- |
-| Node basics | `Create From String` with `1`–`5` one per line, then `Show`, `Get Item`, `Set Item`, `Join To String` | `Show` renders `["1","2","3","4","5"]`; `Get Item` index 1 gives `2`; `Set Item` index 1 → `22222` gives `["1","22222","3","4","5"]`; `Join To String` (fed from the create node) gives `1, 2, 3, 4, 5` |
-| Create nodes | four ways of creating a list | `Create From Strings` with `666 / 555 / 666` → `["666","555","666"]`; the `(Multi)` node next to it holds two empty multiline boxes (its output is not wired); `Create From Upstream` fed by two `Primitive String` nodes (`aaa`, `bbb`) → `["aaa","bbb"]` |
-| Slots / wardrobe | the walkthrough above | the lists shown in the walkthrough |
-| KJNodes comparison | a development note; it uses `Join String Multi` from [ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes) | — (needs KJNodes installed; delete this area if you don't have it) |
+| ① Node basics | `Create From String` on `1`–`5`, both of its outputs, then `Show`, `Get Item`, `Set Item`, `Join To String` | `Show` renders `["1","2","3","4","5"]`; `Get Item` index 1 gives `2`; `Set Item` index 1 → `22222` gives `["1","22222","3","4","5"]`; `Join To String` gives `1, 2, 3, 4, 5`; two `Preview Any` nodes compare `prompt_list` with `joined_text` |
+| ② The create nodes | the remaining three create nodes (`Create From String` already had its turn in ①) | `Create From Strings` with `666 / 555 / 666` → `["666","555","666"]`; `Create From Strings (Multi)` with `7777 / 8888` → `["7777","8888"]`; two `Primitive String` nodes (`aaa`, `bbb`) into `Create From Upstream` → `["aaa","bbb"]` |
+| ③ The wardrobe | the walkthrough above, from the annotation node to feeding `joined_text` back in | the lists printed in the walkthrough |
+| ④ Notes | nothing to run — a note comparing the idea with KJNodes' `Join String Multi` | — |
 
-Everything except the last area runs on core ComfyUI plus this pack.
+Everything runs on core ComfyUI plus this pack; no third-party nodes are needed.
+
+If your frontend does not list the pack under Templates yet, open the file directly: drag it onto the ComfyUI canvas, or use *Workflow → Open*.
 
 ## Related nodes
 
